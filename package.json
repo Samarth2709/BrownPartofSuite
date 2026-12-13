@@ -1,0 +1,22 @@
+{
+  "name": "h206",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "prebuild": "node scripts/bake/check.mjs",
+    "build": "vite build",
+    "dev": "vite --host 127.0.0.1",
+    "start": "node scripts/serve.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "bake": "node scripts/bake/index.mjs --high --spp=384",
+    "test:lighting": "node --test scripts/bake/test.mjs",
+    "test:residents": "node scripts/occupants/reader.mjs 160 && node scripts/occupants/stride.mjs && node scripts/occupants/clearance.mjs 30"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.2"
+  }
+}

@@ -1,0 +1,25 @@
+# Upper and intermediate landing furnishings
+
+See docs/detail.md. Use real metres in WORLD space, X increases east, +Z south, Y up. Upper landing y=2.8 and ceiling 5.27. The utility spaces on UT4 are partly inferred from the movie because the older upper plan mostly shows the stair footprint. Nothing uses a converted photo. Local references include private/study/tNNN.jpg (2 Hz) e.g. t369..372, t380, t383, t388, t392..402, ref/03-04.jpg ref/03-12.jpg ref/03-16.jpg. Avoid shots at 3:25, 2:56, 0:32, 1:43, 2:02 reserved for later. Other files are shared by distinct object specialists. Parent wires all modules.
+- Landing paper bag on y2.8 footprint x7.022..7.375 z2.343..2.655, rotate so red concentric circles face +Z and slightly -X per t369. Wall immediately beyond z2.72. Smaller end face center x7.034 z2.54. One tight blocker. Keep landing center x6.72 unobstructed. White outlet at x7.106 y3.978 z1.60.
+- Linen closet x4.98..6 z3.94..5.42. Back wall +Z. White cabinet x4.997..5.983 z4.982..5.397, base cabinet closed and upper open 2 columns 4 rows, air above. Lower cubby surface at y=3.609 (0.809 off floor), upper shelves y=4.004,4.294,4.584 and top y=4.91. Partitions x5.497 and x5.979 and x5.007. Right HAND cubby as seen from outside facing south is smaller X. Basketball center x5.159 y3.726 z5.19 r=.117. Nothing else on shelves. Preserve walk to z4.66.
+- C/D hallway x8.50..9.66, z1.60..4.47 y1.40. Dark charcoal runner x8.538..9.096 z1.69..4.251, h=.010. Tissue box x8.56..8.72 z2.035..2.29 and soft slippers x8.567..8.846 z1.734..2.02. Keep door landing clear, no blocker. References t343, t340–346, ex147 if available. A/B level empty downstairs.
+
+## Storage correction after multi-view registration
+
+At the upper landing, the camera enters the north doorway and turns **east**. The service closet continues above the common bathroom, X4.98..9.66 and Z0..1.46. The low luggage space starts at X8.214 with clearance 1.081m. An estimated transform of the unitless point cloud in private/calibration/up/align2.npz gives world positions [5.645-.0577*z,4.285+.0577*y,1.168+.0577*x]. The five pairs of vertical divider edges, four shelf planes, floor, switch and soffit support this interpretation. The farthest extent is inferred. See private/upper1/03-16.png, 03-18.png etc. The contact sheets and t391..402 span the turn.
+
+### Local coordinates for storage modules only
+The group passed to shelf and luggage builders is rotated about Y by −90 degrees. Its local coordinates u,v,w map onto the world as X=7.12-w, Y=v, Z=u-4.89. Units metres. Use local x=u, y=v, z=w. The shelf is on the left. Front is +u, nearest the viewer. Interior from u4.916 to 5.360. The five columns have z centers .0765, .5265, .9765, 1.4265 and 1.8765 (0..4, from back to front in t392). Each is .431 clear in z. Uprights .019. The first shelf upper faces are at Y3.662,4.006,4.266,4.525. Shelf thickness .019. The top surface is Y4.840. Ceiling 5.27. No blockers unless assigned. Coordinates here supersede original rough alignment. 
+- Column 0: turquoise and yellow product pouches in bottom cubby, small dark flat electronics with dangling cord on top row (Y4.525). Other levels empty.
+- Column 1: dark coat in top row draping to Y4.026 already built. Keep clear including outside overhang. Little blue accessory package on bottom at Y3.662. Small flattened dark article and clear wrapping on Y4.006 under hanging hem, v no higher than 4.022.
+- Column 2: folded stack on top row already. Empty below. Column 3: Y3.662 open box, Y4.006 red quilt and Y4.266 white package already. White cloth in back of upper cubby Y4.525 as t396 still needed.
+- Column 4: small black soft bag on bottom, transparent toiletry pouch on second shelf, white curved small case and book with orange on third. Leave top row empty. No personal information or writing. 
+- On top, above columns 0,1 a thin cardboard parcel on top at y4.840, Z−.131.. .710. Soft red shopping bag above col3 z1.23..1.65. A blue/orange domed item in middle z.785..1.139. No overlap with pipes.
+- Floor clothing/shoe bag by landing paper bag in t402–404 is in world coordinates. X7.432..8.112, Y2.800 bottom Z1.936..2.618. Loose black fabric and packing paper. Keep clear of existing paper bag, pipe and wall at Z2.72.
+
+### Behind the boxes
+The following three parcels on the floor beyond the carts use **world** coordinates in metres. The world Z range of the aisle between the furniture is about .56–.825. The camera looks east along +X and +Z appears at the right.
+- Red and cream canvas bag under the cartons x7.861..8.201 z.14.. .459 with Y=2.8 to around 3.119. It can lean on the north wall if the camera angle warrants it.
+- Small pile of apparently soft dark fabric or blue bag and a compact dark rectangular booklet with white rectangular patches lying on floor by the bag. X7.743..8.239 Z.547..1.088. Leave at least .15m to cabinet. No collision block. See t392 and ex196.25. The luggage behind it occupies X8.29..8.714 Z.479..1.15.
+- The rear wall x9.66 is dim. The far luggage sits on the left. Preserve the empty portion of the recess on the right and keep y below 3.87 beyond X8.214.

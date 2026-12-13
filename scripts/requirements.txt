@@ -1,0 +1,8 @@
+# Optional probes, asset generators and local Chrome verification on Python 3.12.
+# The WebGL app and C++ lighting bake work without these packages.
+numpy==2.5.5
+opencv-python-headless==5.1.0.95
+pillow==13.0.0
+playwright==1.66.0
+pycolmap==4.2.1
+scipy==1.18.1

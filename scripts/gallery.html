@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' file: data:; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>H206 · Walkthrough comparisons</title>
+<script id="data" type="application/json">/*PROOF_DATA*/</script>
+<style>
+:root{color-scheme:dark;--bg:#141615;--ink:#efeee7;--faint:#a7aca5;--line:#343735;--highlight:#f6cc89;--mono:ui-monospace,"SF Mono",Menlo,monospace;font:14px "Avenir Next","Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-feature-settings:"tnum"}[hidden]{display:none!important}button,a,select,input{color:inherit;font:inherit;cursor:pointer}button,select{border:0;background:none;padding:0}button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}a{text-decoration:none}button:disabled{opacity:.36;cursor:default}button:not(:disabled):hover,.selector:hover{color:white;background:#343834}a:hover{filter:brightness(1.08)}:focus-visible{outline:2px solid var(--highlight);outline-offset:3px}
+svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;flex:none}h1,h2,p{margin:0}body{display:grid;grid-template-rows:auto auto 1fr auto;min-height:520px;height:100dvh;max-width:2160px;margin:auto;--edge:clamp(16px,3.3vw,66px)}
+header,.tools,.modes,.brand,.actions,.nav,.inset,.help,.counter,.caption,.settings{display:flex;align-items:center}
+header,.tools,.caption,.inset{justify-content:space-between;gap:12px}
+header{padding:13px var(--edge);border-bottom:1px solid var(--line)}
+.brand{gap:13px;flex-shrink:0}.brand strong{font-size:21px;letter-spacing:-.8px;font-weight:650}.brand span{color:var(--faint);font-size:13px;border-left:1px solid #585b55;padding-left:15px}
+.actions{gap:10px}.actions button,.actions a,.nav button,.modes button,.settings button{display:inline-flex;justify-content:center;align-items:center;border-radius:6px;height:35px;gap:8px;font-weight:500;font-size:13px}
+.actions button,.actions a{padding:0 13px}.actions a{color:#24231d;background:var(--highlight);font-weight:650;gap:12px}.actions a svg{width:16px}.actions button{color:var(--faint);border:1px solid var(--line)}.actions button[aria-pressed=true],.settings button[aria-pressed=true]{color:var(--highlight);background:#383026;border-color:#584d3b}
+.tools{padding:16px var(--edge) 13px}.nav{gap:8px;min-width:0}.nav button{width:34px;height:34px;border:1px solid var(--line);flex-shrink:0}.selector{position:relative;border-radius:6px;padding:3px 5px;margin-left:4px;min-width:0;display:flex;align-items:center;gap:13px;min-height:34px}
+.selector select{opacity:0;position:absolute;left:0;top:0;width:100%;height:100%;color-scheme:dark}
+.selector:focus-within{outline:2px solid var(--highlight)}.selector time{font:500 16px var(--mono);letter-spacing:-.5px;color:var(--highlight)}.selector h1{font-size:clamp(16px,1.44vw,22px);font-weight:520;letter-spacing:-.45px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.selector svg{width:15px;color:var(--faint)}.modes{display:flex;gap:2px;background:#0d0e0e;border:1px solid var(--line);padding:3px;border-radius:9px;flex-shrink:0}.modes button{color:var(--faint);height:30px;padding:0 13px;white-space:nowrap}.modes button[aria-pressed=true]{color:var(--ink);background:#3b3e3b;box-shadow:0 1px 3px #0006}.modes svg{width:16px}
+main{padding:0 var(--edge);min-height:0;position:relative;display:grid;grid-template-rows:1fr auto}
+.stage{position:relative;display:grid;place-items:center;overflow:hidden;background:#0d0f0e;border:1px solid #2d312d;border-radius:8px;min-height:0}
+#holder{display:flex;position:relative;gap:5px;user-select:none;isolation:isolate;touch-action:pan-y}
+.panel{flex:none;position:relative;overflow:hidden;display:grid;background:#0c0e0d}.panel img{display:block;width:100%;height:100%;pointer-events:none;object-fit:contain}
+.panel span{position:absolute;display:flex;align-items:center;gap:7px;left:14px;top:14px;padding:6px 10px;border-radius:4px;background:#161811d9;color:#f5f4eb;font-weight:550;font-size:12px;letter-spacing:.02em;box-shadow:0 1px 2px #0001}
+#two span{right:14px;left:auto}.stack{flex-direction:column}
+.wipe #two{position:absolute;inset:0;clip-path:inset(0 0 0 var(--split,50%))}.wipe #one span{clip-path:inset(0)}
+#divider{pointer-events:none;position:absolute;z-index:2;inset-block:0;left:var(--split,50%);width:2px;transform:translateX(-1px);background:#f8f4e9;box-shadow:0 0 3px #0006}
+#divider b{position:absolute;width:38px;height:38px;display:grid;place-items:center;top:50%;left:50%;transform:translate(-50%,-50%);border:2px solid #fffaef;background:#171918a6;color:white;box-shadow:0 2px 8px #0003;border-radius:50%;backdrop-filter:blur(6px)}
+#divider svg{width:24px;height:24px;stroke-width:1.7}#slider{appearance:none;z-index:4;position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:none}#slider::-webkit-slider-thumb{-webkit-appearance:none;width:1px;height:100%}#slider:focus-visible~#divider b{background:#201d16;color:var(--highlight);outline:2px solid var(--highlight);outline-offset:2px}
+#holder:not(.wipe) #divider,#holder:not(.wipe) #slider{display:none}
+.caption{padding:10px 0;min-height:51px;color:var(--faint);font-size:12px}.counter,.help,.settings{gap:11px}.counter{min-width:0}.counter b{font:12px var(--mono);font-weight:500;white-space:nowrap;color:#dddcd5}#held{padding:3px 6px;text-transform:uppercase;font-size:10px;letter-spacing:.08em;color:var(--highlight);border:1px solid #514532;border-radius:4px}
+.settings button{padding:0 10px;border:1px solid var(--line);height:29px;white-space:nowrap;font-size:12px}.settings svg{width:15px}.help{white-space:nowrap}.sep{height:13px;width:1px;background:var(--line)}
+footer{min-width:0;border-top:1px solid var(--line);background:#191b1a;padding:10px var(--edge) 8px}
+#strip{display:flex;gap:6px;align-items:stretch;overflow:auto;padding:4px 1px 6px;scroll-padding-inline:6px;scrollbar-width:thin;scrollbar-color:#52554d transparent}
+#strip button{width:clamp(96px,8.5vw,134px);flex:none;position:relative;aspect-ratio:16/9;overflow:hidden;background:#090a0a;border-radius:4px;opacity:.69}
+#strip button:hover{opacity:1}#strip button[aria-current=true]{opacity:1;outline:2px solid var(--highlight);outline-offset:1px}
+#strip button img{width:100%;height:100%;object-fit:cover;display:block}#strip button:first-child img{object-fit:contain}#strip button span{position:absolute;bottom:0;inset-inline:0;text-align:left;padding:13px 6px 5px;font:10px var(--mono);text-shadow:0 1px 4px #000b;background:linear-gradient(transparent,#000b)}#strip button i{display:block;width:6px;height:6px;position:absolute;right:6px;top:6px;background:var(--highlight);border-radius:50%;box-shadow:0 0 3px #0008}
+.inset{font-size:11px;color:var(--faint);padding-top:3px}.inset span{display:inline-flex;align-items:center;gap:7px}.inset svg{height:12px;width:12px}.inset kbd{display:inline-block;font:11px var(--mono);color:#edeee7}
+dialog{max-width:min(450px,93vw);background:#20231f;color:var(--ink);border:1px solid #51534b;border-radius:12px;padding:24px;box-shadow:0 16px 60px #0008}dialog::backdrop{background:#080c09ae}dialog h2{font-size:19px;line-height:1.25;font-weight:600;margin:2px 0 12px;letter-spacing:-.25px}dialog p{color:#c8c7be;line-height:1.6;font-size:13px}dialog dl{font-size:12px;display:grid;grid-template-columns:auto 1fr;gap:10px 18px;border-block:1px solid #3f443d;padding:17px 0;margin:18px 0}dt{color:#abaea5}dd{margin:0;font-family:var(--mono);text-align:right}dialog button{float:right;border-radius:5px;padding:5px;margin-top:-6px}
+@media(max-height:760px){header{padding-block:9px}.tools{padding-block:10px}.caption{min-height:40px;padding:6px 0}#strip button{width:94px}footer{padding-block:5px}.inset{padding-top:1px}}
+@media(max-width:940px){.help{display:none}.brand span{display:none}.actions{gap:7px}.modes button{padding:0 10px;font-size:12px}.modes svg{display:none}.selector{gap:8px}.nav{gap:6px}}
+@media(max-width:730px){body{--edge:13px;min-height:535px}.brand strong{font-size:19px}.actions button,.actions a{font-size:12px;padding:0 9px;height:32px;gap:6px}header{padding-block:10px}.tools{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;padding-block:11px}.nav{width:100%}.nav #prev{order:1}.nav #next{order:2}.nav .selector{margin:0 auto 0 0;padding-left:0}.selector time{font-size:14px}.modes{display:grid;grid-template-columns:repeat(3,1fr)}.modes button{height:28px}.modes svg{display:block}.inset span:last-child{display:none}#privacy,.caption .sep,.counter #held{display:none}footer{padding-block:5px}#strip button{width:100px}.settings{gap:6px}.settings button{padding:0 8px}.caption{padding:7px 0;min-height:43px}.panel span{top:8px;left:8px;font-size:10px;padding:4px 6px}#two span{right:8px}.inset span{font-size:10px}#divider b{width:32px;height:32px}.wideCopy{display:none}}
+@media(max-height:540px) and (min-width:731px){body{min-height:330px}footer{display:none}header,.tools{padding-block:5px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.brand a{color:var(--faint);font-weight:550;font-size:13px;padding:6px 1px;border-bottom:2px solid transparent}
+.brand a[aria-current]{color:var(--highlight);border-bottom-color:var(--highlight)}
+.brand a:hover{color:var(--ink)}.brand strong{padding-right:8px}
+.bedroom #strip button{width:56px;aspect-ratio:9/15}.bedroom #strip img{object-fit:cover}
+.bedroom #strip button span{padding:16px 2px 4px;text-align:center;font-size:9px}
+@media(max-height:760px){.bedroom #strip button{width:45px}}
+@media(max-width:530px){.brand{gap:10px}.brand strong{padding:0}.brand a{font-size:12px}
+  .actions #open{padding:0 8px}.actions button{padding:0 7px}header{gap:5px}}
+@media(max-width:370px){.actions button svg{display:none}.brand{gap:7px}.brand strong{font-size:16px}}
+</style>
+<body>
+<header>
+  <div class="brand"><strong>H206</strong><a href="index.html" id="suiteLink">Suite</a><a href="bedroom-b.html" id="roomLink">Bedroom B</a></div>
+  <div class="actions">
+    <button id="filter" type="button" aria-pressed="false" title="Show the views reserved for review">
+      <svg viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z"/></svg>Reserved<span class="wideCopy" id="heldCount"></span>
+    </button>
+    <a id="open" aria-label="Open in suite" target="_blank" rel="noreferrer noopener"><span class="wideCopy">Open in suite</span><svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+  </div>
+</header>
+<div class="tools">
+  <div class="nav">
+    <button id="prev" aria-label="Previous view" title="Previous view (left arrow)"><svg viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></svg></button>
+    <button id="next" aria-label="Next view" title="Next view (right arrow)"><svg viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></svg></button>
+    <div class="selector">
+      <time id="time"></time><h1 id="title"></h1><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg>
+      <select id="select" aria-label="Walkthrough viewpoint"></select>
+    </div>
+  </div>
+  <div class="modes" role="group" aria-label="Comparison mode">
+    <button id="wipe" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M9 4H3v16h6m6 0h6V4h-6M12 1v22"/></svg>Wipe</button>
+    <button id="pair" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 5h8v14H2zM14 5h8v14h-8z"/></svg>Pair</button>
+    <button id="light" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>Lighting</button>
+  </div>
+</div>
+<main>
+  <div class="stage" id="stage">
+    <div id="holder" class="wipe">
+      <div class="panel" id="one"><img id="left" alt=""><span id="leftTag"></span></div>
+      <div class="panel" id="two"><img id="right" alt=""><span id="rightTag"></span></div>
+      <input id="slider" type="range" min="0" max="1000" value="500" aria-label="Reveal more of the left view">
+      <div id="divider" aria-hidden="true"><b><svg viewBox="0 0 24 24"><path d="m8.5 8-4 4 4 4m7-8 4 4-4 4"/></svg></b></div>
+    </div>
+  </div>
+  <div class="caption">
+    <div class="counter"><b id="count" aria-live="polite"></b><span id="held" hidden>Reserved</span><span id="privacy" hidden>Source masked</span></div>
+    <p class="help" id="hint">Drag to compare</p>
+    <div class="settings">
+      <button id="direct" aria-pressed="false" title="Toggle bounced light (B)">Direct only</button>
+      <button id="details" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.3"/></svg>Camera</button>
+    </div>
+  </div>
+</main>
+<footer>
+  <nav id="strip" aria-label="Viewpoint filmstrip"></nav>
+  <div class="inset">
+    <span><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Private &nbsp; · &nbsp; Local files only</span>
+    <span><kbd>← →</kbd> Change view &nbsp; · &nbsp; <kbd>1 2 3</kbd> Compare &nbsp; · &nbsp; <kbd>B</kbd> Bounce &nbsp; · &nbsp; <kbd>0</kbd> Center</span>
+  </div>
+</footer>
+<dialog id="info" aria-labelledby="shot">
+  <button id="exit" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+  <h2 id="shot"></h2><p id="anchor"></p>
+  <dl id="values"></dl>
+  <p>The phone’s lens and position are estimates. Y is height above the common floor. The direct view disables diffuse interreflection while retaining skylight, direct shadows and reflections.</p>
+</dialog>
+<script>
+'use strict'
+const byId=id=>document.getElementById(id)
+const {photos,chrome,renderSize,signature,bedroom,paired}=JSON.parse(byId('data').textContent)
+document.body.classList.toggle('bedroom',bedroom)
+byId(bedroom?'roomLink':'suiteLink').setAttribute('aria-current','page')
+byId('roomLink').hidden=!paired
+byId('heldCount').textContent=' ('+photos.filter(p=>p.reserved).length+')'
+if(bedroom)document.title='H206B · Bedroom comparisons'
+const holder=byId('holder'),strip=byId('strip'),select=byId('select'),slider=byId('slider')
+const modes=['wipe','pair','light']
+const stamp=q=>q.file.replace(/^B-/,'').replace('-',':')
+let list=photos,mode=bedroom?'pair':'wipe',onlyDirect=false,current
+const start=()=>photos.find(p=>p.t===Number(location.hash.slice(1))&&location.hash)||photos.find(p=>p.t===(bedroom?26:48))||photos[0]
+function fit(){
+  const stage=byId('stage'),a=stage.clientWidth,h=stage.clientHeight
+  const frame=bedroom||current.t===0?9/16:16/9
+  const pair=mode==='pair'
+  const across=Math.min((a-5)/2,h*frame)
+  const down=Math.min(a,(h-5)/2*frame)
+  const stack=pair&&down>across
+  const w=Math.max(1,Math.floor(pair?Math.max(down,across):Math.min(a,h*frame)))
+  const height=Math.round(w/frame)
+  holder.classList.toggle('stack',stack)
+  for(const id of ['one','two']){
+    byId(id).style.width=w+'px'
+    byId(id).style.height=height+'px'
+  }
+  holder.style.width=(pair&&!stack?2*w+5:w)+'px'
+  holder.style.height=(stack?2*height+5:height)+'px'
+}
+function split(){
+  holder.style.setProperty('--split',slider.value/10+'%')
+  slider.setAttribute('aria-valuetext',Math.round(slider.value/10)+' percent left view')
+}
+function images(){
+  const base='frames/'+current.file,light=mode==='light'
+  holder.classList.toggle('wipe',mode!=='pair')
+  for(const id of modes)byId(id).setAttribute('aria-pressed',String(mode===id))
+  byId('direct').hidden=light
+  byId('direct').setAttribute('aria-pressed',String(onlyDirect))
+  byId('leftTag').textContent=light?'Direct only':'Walkthrough'
+  byId('rightTag').textContent=light?'With bounce':onlyDirect?'Chrome · Direct only':'Chrome'
+  const place=(id,tag,ending)=>{
+    const el=byId(id)
+    el.alt=byId(tag).textContent+' — '+current.title+' at '+stamp(current)
+    const src=base+ending
+    if(el.getAttribute('src')!==src)el.src=src
+  }
+  place('left','leftTag',light?'-direct.png':'.jpg')
+  place('right','rightTag',onlyDirect&&!light?'-direct.png':'.png')
+  byId('hint').textContent=light?'Drag to compare diffuse bounce':mode==='pair'?'Same camera and lens':'Drag to compare'
+  byId('open').href='http://127.0.0.1:4206/?view='+(bedroom?'B':'')+current.t+(!light&&onlyDirect?'&bounce=0':'')
+  byId('privacy').hidden=light||!current.masked
+  fit()
+}
+function show(q,scroll=true){
+  current=q
+  const k=list.indexOf(q)
+  byId('title').textContent=q.title
+  byId('time').textContent=stamp(q)
+  byId('count').textContent=String(k+1).padStart(2,'0')+' / '+list.length
+  byId('held').hidden=!q.reserved||list!==photos
+  select.value=q.t
+  for(let i=0;i<strip.children.length;i++){
+    strip.children[i].setAttribute('aria-current',String(i===k))
+    strip.children[i].tabIndex=i===k?0:-1
+  }
+  if(scroll)strip.children[k].scrollIntoView({behavior:'instant',block:'nearest',inline:'center'})
+  if(location.hash!=='#'+q.t)history.replaceState(null,'','#'+q.t)
+  images()
+}
+function filter(held,first){
+  list=held?photos.filter(q=>q.reserved):photos
+  byId('filter').setAttribute('aria-pressed',String(held))
+  select.replaceChildren()
+  strip.replaceChildren()
+  for(const q of list){
+    const label=stamp(q)+'   '+q.title
+    select.add(new Option(label+(q.reserved?'   ·   Reserved':''),q.t))
+    const btn=document.createElement('button')
+    btn.title=label
+    btn.setAttribute('aria-label',label)
+    const img=new Image()
+    img.alt=''
+    img.src='frames/'+q.file+'-sm.jpg'
+    img.loading='lazy'
+    const time=document.createElement('span')
+    time.textContent=stamp(q)
+    btn.append(img,time)
+    if(q.reserved)btn.append(document.createElement('i'))
+    btn.onclick=()=>show(q)
+    strip.append(btn)
+  }
+  show(list.includes(first)?first:list.find(q=>q.t>=first.t)||list[0])
+}
+function step(d){
+  const focused=strip.contains(document.activeElement)
+  show(list[(list.indexOf(current)+d+list.length)%list.length])
+  if(focused)strip.querySelector('[aria-current=true]').focus({preventScroll:true})
+}
+function center(){slider.value='500';split()}
+function openInfo(){
+  const q=current
+  byId('shot').textContent=stamp(q)+'   '+q.title
+  const note=bedroom
+    ?'Upright BT.709 recording at '+q.pts.toFixed(3)+' s. '+(q.reserved?'The pose was interpolated from adjacent frames':q.t<8?'Estimated from the landing and doors':'Registered to the interior feature survey')
+    :q.method.charAt(0).toUpperCase()+q.method.slice(1).replace(/\.+$/,'')
+  byId('anchor').textContent=note+'.'+(q.reserved?' This angle was set aside for independent review.':'')
+  const values=byId('values')
+  values.replaceChildren()
+  const fmt=(arr,digits)=>arr.map(n=>n.toFixed(digits)).join(' / ')
+  const dimensions=[...renderSize]
+  if(q.t===0)dimensions.reverse()
+  for(const [key,value] of [
+    ['Position · X / Y / Z',fmt(q.position,3)+' m'],
+    ['Yaw / pitch / roll',fmt(q.angles,1)+'°'],
+    ['Vertical field of view',bedroom?'95.08°':q.t===0?'94.40°':'62.55°'],
+    ['Chrome '+chrome.split('.')[0],dimensions.join(' × ')],
+    ['Lighting build',signature]
+  ]){
+    const term=document.createElement('dt'),info=document.createElement('dd')
+    term.textContent=key
+    info.textContent=value
+    values.append(term,info)
+  }
+  byId('info').showModal()
+}
+byId('filter').onclick=()=>filter(list===photos,current)
+byId('prev').onclick=()=>step(-1)
+byId('next').onclick=()=>step(1)
+byId('details').onclick=openInfo
+byId('exit').onclick=()=>byId('info').close()
+select.onchange=()=>{show(list.find(q=>q.t===Number(select.value)));select.blur()}
+slider.oninput=split
+slider.ondblclick=center
+for(const id of modes)byId(id).onclick=()=>{mode=id;images()}
+byId('direct').onclick=()=>{onlyDirect=!onlyDirect;images()}
+addEventListener('keydown',e=>{
+  if(byId('info').open||e.ctrlKey||e.altKey||e.metaKey||e.target===select)return
+  if(e.target===slider&&(e.key==='ArrowLeft'||e.key==='ArrowRight'))return
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault()
+    step(e.key==='ArrowLeft'?-1:1)
+  }else if(['1','2','3'].includes(e.key))byId(modes[Number(e.key)-1]).click()
+  else if(e.key==='0')center()
+  else if(e.key.toLowerCase()==='b'){
+    if(mode==='light')byId('wipe').click()
+    byId('direct').click()
+  }
+})
+addEventListener('hashchange',()=>filter(false,start()))
+filter(false,start())
+new ResizeObserver(fit).observe(byId('stage'))
+</script>
+</body>
+</html>
